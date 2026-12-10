@@ -63,6 +63,8 @@ builder.Services
                 .AddApplication()
                 .AddInfrastructure(builder.Configuration);
 
+builder.Services.AddCors(o => o.AddPolicy("web", p =>
+    p.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod()));
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -71,8 +73,6 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();      // UI at /swagger
 
 }
-builder.Services.AddCors(o => o.AddPolicy("web", p =>
-    p.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod()));
 
 app.UseCors("web");
 

@@ -2,3 +2,5 @@
 **/obj
 build
 .env
+cli/target
+cli/build
