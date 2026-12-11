@@ -39,4 +39,13 @@ public class UserService(IUserRepository userRepository) : IUserService
         
         return user.ToDto();
     }
+
+    public async Task<Result<IReadOnlyCollection<Guid>>> GetIdsFromUsernamesAsync(IReadOnlyCollection<string> names, CancellationToken ct = default)
+    {
+        var ids = await _repo.GetIdsFromNamesAsync(names, ct);    
+        if(ids is null || ids.Count != names.Count)
+            return UserErrors.NotFound;
+        
+        return Result<IReadOnlyCollection<Guid>>.Success(ids);
+    }
 }

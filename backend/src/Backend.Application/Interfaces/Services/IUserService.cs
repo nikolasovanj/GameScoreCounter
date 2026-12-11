@@ -10,4 +10,5 @@ public interface IUserService
     Task<Result<UserDTO>> GetByUsenameAsync(string username, CancellationToken ct = default);
     Task<Result> DeleteAsync(Guid id, CancellationToken ct = default);
     Task<Result<PagedResult<UserDTO>>> GetAllAsync(PageRequest request, CancellationToken ct = default);
+    Task<Result<IReadOnlyCollection<Guid>>> GetIdsFromUsernamesAsync(IReadOnlyCollection<string> names, CancellationToken ct = default);
 }

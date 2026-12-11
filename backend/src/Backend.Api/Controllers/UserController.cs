@@ -32,4 +32,8 @@ public class UserController(IUserService userService) : ControllerBase
     [HttpGet]
     public async Task<ActionResult<ApiResponse<PagedResult<UserDTO>>>> GetAll([FromQuery] PageRequest request, CancellationToken ct) =>
         (await _users.GetAllAsync(request, ct)).ToApiResult();
+    [HttpPatch]
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<Guid>>>> GetIdsForNames([FromBody] string[] names, CancellationToken ct) =>
+        (await _users.GetIdsFromUsernamesAsync(names, ct)).ToApiResult();
+
 }

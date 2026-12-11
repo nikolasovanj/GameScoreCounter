@@ -22,4 +22,7 @@ public class UserRepository(AppDbContext db) : IUserRepository
 
     public Task<User?> GetByUsernameAsync(string username, CancellationToken ct) => 
         db.Users.Where(u => u.Username.Equals(username)).FirstOrDefaultAsync(ct);
+
+    public async Task<IReadOnlyCollection<Guid>> GetIdsFromNamesAsync(IReadOnlyCollection<string> names, CancellationToken ct = default) => 
+        await db.Users.Where(u => names.Contains(u.Username)).Select(u => u.UserId).ToListAsync(ct);
 }
