@@ -12,4 +12,6 @@ public static class UserErrors
         Error.Validation("User.InvalidCredentials", "Username or password is incorrect.");
     public static Error PasswordsDontMatch => 
         Error.Validation("User.PasswordsDontMatch", "Entered password don't match.");
+    public static Error NotRegistered => 
+        Error.Validation("User.NotRegistered", "The user has not registered a password.");
 }

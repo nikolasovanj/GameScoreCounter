@@ -20,7 +20,10 @@ public class AuthService(
     public async Task<Result<AuthResponse>> Login(LoginRequest request, CancellationToken ct = default)
     { 
         var user = await _repo.GetExisting(request.Username, ct);
-        if(user is null || !_hasher.Verify(user.PasswordHash, request.Password, out var needsRehash))
+        if(user is null || user.PasswordHash is null)
+            return UserErrors.NotFound;
+            
+        if(!_hasher.Verify(user.PasswordHash, request.Password, out var needsRehash))
             return UserErrors.InvalidCredentials;
 
         if(needsRehash)
