@@ -14,4 +14,7 @@ public class UserLookup(AppDbContext db) : IUserLookup
 
     public async Task<bool> ExistsAsync(Guid id, CancellationToken ct = default) => 
         await db.Users.AnyAsync(u => u.UserId.Equals(id), ct);
+
+    public async Task<bool> NameExistsAsync(string name, CancellationToken ct = default) => 
+        await db.Users.AnyAsync(u => u.Username.Equals(name), ct);
 }

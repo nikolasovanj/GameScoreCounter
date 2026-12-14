@@ -2,6 +2,8 @@ using Backend.Api.Contracts;
 using Backend.Api.Extenstions;
 using Backend.Application.Common;
 using Backend.Application.DTOs;
+using Backend.Application.DTOs.Requests;
+using Backend.Application.DTOs.Responses;
 using Backend.Application.Interfaces.Services;
 using Backend.Application.Services;
 using Backend.Domain.Result;
@@ -33,7 +35,10 @@ public class UserController(IUserService userService) : ControllerBase
     public async Task<ActionResult<ApiResponse<PagedResult<UserDTO>>>> GetAll([FromQuery] PageRequest request, CancellationToken ct) =>
         (await _users.GetAllAsync(request, ct)).ToApiResult();
     [HttpPatch]
-    public async Task<ActionResult<ApiResponse<IReadOnlyList<Guid>>>> GetIdsForNames([FromBody] string[] names, CancellationToken ct) =>
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<UsernameToIdResponse>>>> GetIdsForNames([FromBody] string[] names, CancellationToken ct) => 
         (await _users.GetIdsFromUsernamesAsync(names, ct)).ToApiResult();
+    [HttpPost]
+    public async Task<ActionResult<ApiResponse<UserDTO>>> CreateUser([FromBody] CreateUserRequest request, CancellationToken ct) => 
+        (await _users.CreateUserAsync(request, ct)).ToApiResult();
 
 }

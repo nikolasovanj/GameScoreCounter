@@ -239,8 +239,20 @@ namespace Backend.Infrastructure.Data.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("user_id");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTime>("EditedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("edited_at");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("email");
+
                     b.Property<string>("PasswordHash")
-                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)")
                         .HasColumnName("password_hash");
@@ -253,6 +265,10 @@ namespace Backend.Infrastructure.Data.Migrations
 
                     b.HasKey("UserId")
                         .HasName("pk_user");
+
+                    b.HasIndex("UserId", "Username")
+                        .IsUnique()
+                        .HasDatabaseName("ix_user_user_id_username");
 
                     b.ToTable("user", (string)null);
                 });
